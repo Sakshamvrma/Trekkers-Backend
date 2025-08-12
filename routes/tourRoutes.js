@@ -5,6 +5,22 @@ const reviewRouter = require('./../routes/reviewRoutes');
 
 const router = express.Router();
 
+// Upvote routes (protected)
+router
+  .route('/:id/upvote-status')
+  .get(authController.protect, tourController.checkUpvoteStatus);
+
+router
+  .route('/:id/upvote')
+  .patch(authController.protect, tourController.upvoteTour);
+
+router
+  .route('/:id/downvote')
+  .patch(authController.protect, tourController.downvoteTour);
+
+//Get tour status
+router.get('/:id/weather-status', tourController.getTourWeatherStatus);
+
 // router.param('id', tourController.checkID);
 
 // POST /tour/234fad4/reviews
@@ -37,14 +53,11 @@ router
 
 router.route('/distances/:latlng/unit/:unit').get(tourController.getDistances);
 
-router
-  .route('/')
-  .get(tourController.getAllTours)
-  .post(
-    authController.protect,
-    authController.restrictTo('admin', 'lead-guide'),
-    tourController.createTour,
-  );
+router.route('/').get(tourController.getAllTours).post(
+  // authController.protect,
+  // authController.restrictTo('admin', 'lead-guide'),
+  tourController.createTour,
+);
 
 router
   .route('/:id')

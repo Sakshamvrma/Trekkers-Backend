@@ -1,9 +1,100 @@
 const multer = require('multer');
 const sharp = require('sharp');
+const axios = require('axios');
 const Tour = require('./../models/tourModel');
 const catchAsync = require('./../utils/catchAsync');
 const factory = require('./handlerFactory');
 const AppError = require('./../utils/appError');
+const TourUpvote = require('./../models/tourUpvoteModel');
+
+// Check if user has upvoted a tour
+exports.checkUpvoteStatus = catchAsync(async (req, res, next) => {
+  const upvote = await TourUpvote.findOne({
+    user: req.user.id,
+    tour: req.params.id,
+  });
+
+  res.status(200).json({
+    status: 'success',
+    hasUpvoted: !!upvote,
+  });
+});
+
+// Upvote a tour
+exports.upvoteTour = catchAsync(async (req, res, next) => {
+  const tourId = req.params.id;
+  const userId = req.user.id;
+
+  // Check if tour exists
+  const tour = await Tour.findById(tourId);
+  if (!tour) {
+    return next(new AppError('No tour found with that ID', 404));
+  }
+
+  // Check if user already upvoted
+  const existingUpvote = await TourUpvote.findOne({
+    user: userId,
+    tour: tourId,
+  });
+
+  if (existingUpvote) {
+    return next(new AppError('You have already upvoted this tour', 409));
+  }
+
+  // Create upvote and increment tour count
+  await TourUpvote.create({ user: userId, tour: tourId });
+
+  const updatedTour = await Tour.findByIdAndUpdate(
+    tourId,
+    { $inc: { upvotes: 1 } },
+    { new: true, runValidators: true },
+  );
+
+  res.status(200).json({
+    status: 'success',
+    data: {
+      upvotes: updatedTour.upvotes,
+      hasUpvoted: true,
+    },
+  });
+});
+
+// Remove upvote from tour
+exports.downvoteTour = catchAsync(async (req, res, next) => {
+  const tourId = req.params.id;
+  const userId = req.user.id;
+
+  // Find and remove upvote
+  const upvote = await TourUpvote.findOneAndDelete({
+    user: userId,
+    tour: tourId,
+  });
+
+  if (!upvote) {
+    return next(new AppError('You have not upvoted this tour', 400));
+  }
+
+  // Decrement tour upvote count
+  const updatedTour = await Tour.findByIdAndUpdate(
+    tourId,
+    { $inc: { upvotes: -1 } },
+    { new: true, runValidators: true },
+  );
+
+  // Ensure count doesn't go negative
+  if (updatedTour.upvotes < 0) {
+    updatedTour.upvotes = 0;
+    await updatedTour.save();
+  }
+
+  res.status(200).json({
+    status: 'success',
+    data: {
+      upvotes: updatedTour.upvotes,
+      hasUpvoted: false,
+    },
+  });
+});
 
 const multerStorage = multer.memoryStorage();
 
@@ -238,6 +329,87 @@ exports.getDistances = catchAsync(async (req, res, next) => {
     status: 'success',
     data: {
       data: distances,
+    },
+  });
+});
+//WEATHER STATUS
+exports.getTourWeatherStatus = catchAsync(async (req, res, next) => {
+  const tourId = req.params.id;
+
+  const tour = await Tour.findById(tourId);
+  if (!tour) {
+    return next(new AppError('No tour found with that ID', 404));
+  }
+
+  // Assuming `startLocation` in your Tour model has coordinates [lng, lat]
+  const [lng, lat] = tour.startLocation.coordinates;
+
+  // Fetch weather from OpenWeatherMap
+  const apiKey = process.env.WEATHER_API_KEY;
+  const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&units=metric&appid=${apiKey}`;
+
+  const { data: weatherData } = await axios.get(weatherUrl);
+
+  const temp = weatherData.main.temp;
+  const wind = weatherData.wind.speed;
+  const mainCondition = weatherData.weather[0].main.toLowerCase();
+  const description = weatherData.weather[0].description;
+
+  // Simple safety logic based on main weather condition
+  let safetyStatus = 'Safe';
+  let weatherIcon = '☀️'; // Default sunny
+
+  // Set weather icon and safety based on main condition
+  switch (mainCondition) {
+    case 'clear':
+      weatherIcon = '☀️';
+      safetyStatus = 'Safe';
+      break;
+    case 'clouds':
+      weatherIcon = '☁️';
+      safetyStatus = 'Safe';
+      break;
+    case 'rain':
+    case 'drizzle':
+      weatherIcon = '🌧️';
+      safetyStatus = 'Caution';
+      break;
+    case 'thunderstorm':
+      weatherIcon = '⛈️';
+      safetyStatus = 'Unsafe';
+      break;
+    case 'snow':
+      weatherIcon = '❄️';
+      safetyStatus = 'Caution';
+      break;
+    case 'mist':
+    case 'fog':
+    case 'haze':
+      weatherIcon = '🌫️';
+      safetyStatus = 'Caution';
+      break;
+    default:
+      weatherIcon = '🌤️';
+      safetyStatus = 'Safe';
+  }
+
+  // Override safety status based on extreme conditions
+  if (temp < 0 || temp > 35 || wind > 15) {
+    safetyStatus = 'Unsafe';
+  } else if (wind > 10 && safetyStatus === 'Safe') {
+    safetyStatus = 'Caution';
+  }
+
+  res.status(200).json({
+    status: 'success',
+    data: {
+      location: tour.name,
+      temperature: `${temp}°C`,
+      windSpeed: `${wind} m/s`,
+      mainCondition: mainCondition,
+      conditions: description,
+      weatherIcon: weatherIcon,
+      safetyStatus,
     },
   });
 });

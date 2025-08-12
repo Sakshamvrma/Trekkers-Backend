@@ -12,14 +12,17 @@ const DB = process.env.DATABASE.replace(
 );
 
 console.log('Connecting to database...');
-mongoose.connect(DB).then(() => {
-  console.log('✅ DB connection successful!');
-  
-  const port = 3000;
-  app.listen(port, () => {
-    console.log(`✅ Minimal server running on port ${port}...`);
-    console.log(`🌐 Test it at: http://localhost:${port}/api/v1/tours`);
+mongoose
+  .connect(DB)
+  .then(() => {
+    console.log('✅ DB connection successful!');
+
+    const port = 3000;
+    app.listen(port, () => {
+      console.log(`✅ Minimal server running on port ${port}...`);
+      console.log(`🌐 Test it at: http://localhost:${port}/api/v1/tours`);
+    });
+  })
+  .catch((err) => {
+    console.error('❌ Database connection failed:', err.message);
   });
-}).catch(err => {
-  console.error('❌ Database connection failed:', err.message);
-});

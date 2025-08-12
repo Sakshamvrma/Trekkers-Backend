@@ -24,10 +24,10 @@ app.get('/api/v1/tours', (req, res) => {
           duration: 5,
           maxGroupSize: 25,
           difficulty: 'easy',
-          price: 397
-        }
-      ]
-    }
+          price: 397,
+        },
+      ],
+    },
   });
 });
 
@@ -35,7 +35,7 @@ app.get('/api/v1/tours', (req, res) => {
 app.all('*', (req, res) => {
   res.status(404).json({
     status: 'fail',
-    message: `Can't find ${req.originalUrl} on this server!`
+    message: `Can't find ${req.originalUrl} on this server!`,
   });
 });
 
