@@ -466,5 +466,280 @@
         "day": 5
       }
     ]
+  },
+  {
+    "startLocation": {
+      "description": "Manali, Himachal Pradesh",
+      "type": "Point",
+      "coordinates": [77.1892, 32.2396],
+      "address": "Mall Road, Manali, Himachal Pradesh, India"
+    },
+    "ratingsAverage": 4.8,
+    "ratingsQuantity": 142,
+    "images": ["hampta-1.jpg", "hampta-2.jpg", "hampta-3.jpg"],
+    "startDates": [
+      "2025-06-15T09:00:00.000Z",
+      "2025-07-05T09:00:00.000Z",
+      "2025-09-01T09:00:00.000Z"
+    ],
+    "_id": "trek-001",
+    "name": "Hampta Pass Trek",
+    "duration": 5,
+    "maxGroupSize": 20,
+    "difficulty": "medium",
+    "guides": ["guide-101", "guide-102"],
+    "price": 9500,
+    "summary": "Cross the stunning Hampta Pass with breathtaking views of Lahaul & Spiti valley.",
+    "description": "This trek takes you from the lush green Kullu valley to the arid deserts of Lahaul. Ideal for beginners looking for Himalayan adventure with river crossings and snow patches.",
+    "imageCover": "hampta-cover.jpg",
+    "locations": [
+      {
+        "_id": "loc-001a",
+        "description": "Jobra (Basecamp)",
+        "type": "Point",
+        "coordinates": [77.2022, 32.2734],
+        "day": 1
+      },
+      {
+        "_id": "loc-001b",
+        "description": "Chika Campsite",
+        "type": "Point",
+        "coordinates": [77.2160, 32.2942],
+        "day": 2
+      },
+      {
+        "_id": "loc-001c",
+        "description": "Hampta Pass",
+        "type": "Point",
+        "coordinates": [77.3668, 32.3011],
+        "day": 4
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Joshimath, Uttarakhand",
+      "type": "Point",
+      "coordinates": [79.5603, 30.5569],
+      "address": "Joshimath, Chamoli, Uttarakhand, India"
+    },
+    "ratingsAverage": 4.9,
+    "ratingsQuantity": 210,
+    "images": ["valley-1.jpg", "valley-2.jpg", "valley-3.jpg"],
+    "startDates": [
+      "2025-07-10T09:00:00.000Z",
+      "2025-08-01T09:00:00.000Z"
+    ],
+    "_id": "trek-002",
+    "name": "Valley of Flowers Trek",
+    "duration": 6,
+    "maxGroupSize": 25,
+    "difficulty": "easy",
+    "guides": ["guide-103", "guide-104"],
+    "price": 10500,
+    "summary": "Walk through a UNESCO World Heritage site full of alpine flowers and rare species.",
+    "description": "A must-do monsoon trek where the entire valley comes alive with blooming flowers. Also includes a visit to Hemkund Sahib, a high-altitude Sikh shrine.",
+    "imageCover": "valley-cover.jpg",
+    "locations": [
+      {
+        "_id": "loc-002a",
+        "description": "Govindghat (Basecamp)",
+        "type": "Point",
+        "coordinates": [79.5943, 30.5972],
+        "day": 1
+      },
+      {
+        "_id": "loc-002b",
+        "description": "Valley of Flowers",
+        "type": "Point",
+        "coordinates": [79.6101, 30.7281],
+        "day": 3
+      },
+      {
+        "_id": "loc-002c",
+        "description": "Hemkund Sahib",
+        "type": "Point",
+        "coordinates": [79.6177, 30.6886],
+        "day": 4
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Sankri, Uttarakhand",
+      "type": "Point",
+      "coordinates": [78.1718, 31.0896],
+      "address": "Sankri Village, Uttarkashi, Uttarakhand, India"
+    },
+    "ratingsAverage": 4.7,
+    "ratingsQuantity": 180,
+    "images": ["kedarkantha-1.jpg", "kedarkantha-2.jpg", "kedarkantha-3.jpg"],
+    "startDates": [
+      "2025-12-10T09:00:00.000Z",
+      "2026-01-05T09:00:00.000Z"
+    ],
+    "_id": "trek-003",
+    "name": "Kedarkantha Trek",
+    "duration": 6,
+    "maxGroupSize": 20,
+    "difficulty": "medium",
+    "guides": ["guide-105", "guide-106"],
+    "price": 8500,
+    "summary": "A classic winter trek offering panoramic views of snow-covered peaks.",
+    "description": "Considered one of the best winter treks in India, Kedarkantha is known for its summit climb through snow, giving 360° views of Himalayan ranges.",
+    "imageCover": "kedarkantha-cover.jpg",
+    "locations": [
+      {
+        "_id": "loc-003a",
+        "description": "Sankri (Basecamp)",
+        "type": "Point",
+        "coordinates": [78.1718, 31.0896],
+        "day": 1
+      },
+      {
+        "_id": "loc-003b",
+        "description": "Juda Ka Talab",
+        "type": "Point",
+        "coordinates": [78.1995, 31.1063],
+        "day": 2
+      },
+      {
+        "_id": "loc-003c",
+        "description": "Kedarkantha Summit",
+        "type": "Point",
+        "coordinates": [78.2051, 31.1061],
+        "day": 4
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Yuksom, Sikkim",
+      "type": "Point",
+      "coordinates": [88.2577, 27.3744],
+      "address": "Yuksom, West Sikkim, India"
+    },
+    "ratingsAverage": 4.9,
+    "ratingsQuantity": 155,
+    "images": ["dzongri-1.jpg", "dzongri-2.jpg", "dzongri-3.jpg"],
+    "startDates": [
+      "2025-04-15T09:00:00.000Z",
+      "2025-10-10T09:00:00.000Z"
+    ],
+    "_id": "trek-004",
+    "name": "Dzongri Trek",
+    "duration": 8,
+    "maxGroupSize": 15,
+    "difficulty": "difficult",
+    "guides": ["guide-107", "guide-108"],
+    "price": 14500,
+    "summary": "Spectacular trek in Kanchenjunga National Park with breathtaking sunrise views.",
+    "description": "One of the best treks in Sikkim offering close views of Kanchenjunga and Mt. Pandim. Known for its rhododendron forests and high-altitude campsites.",
+    "imageCover": "dzongri-cover.jpg",
+    "locations": [
+      {
+        "_id": "loc-004a",
+        "description": "Yuksom (Basecamp)",
+        "type": "Point",
+        "coordinates": [88.2577, 27.3744],
+        "day": 1
+      },
+      {
+        "_id": "loc-004b",
+        "description": "Tshoka Village",
+        "type": "Point",
+        "coordinates": [88.2178, 27.4077],
+        "day": 3
+      },
+      {
+        "_id": "loc-004c",
+        "description": "Dzongri Top",
+        "type": "Point",
+        "coordinates": [88.1304, 27.5563],
+        "day": 5
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Shimla, Himachal Pradesh",
+      "type": "Point",
+      "coordinates": [77.1734, 31.1048],
+      "address": "Shimla, Himachal Pradesh, India"
+    },
+    "ratingsAverage": 4.6,
+    "ratingsQuantity": 132,
+    "images": ["hatu-1.jpg", "hatu-2.jpg"],
+    "startDates": [
+      "2025-03-05T09:00:00.000Z",
+      "2025-09-20T09:00:00.000Z"
+    ],
+    "_id": "trek-005",
+    "name": "Hatu Peak Trek",
+    "duration": 1,
+    "maxGroupSize": 25,
+    "difficulty": "easy",
+    "guides": ["guide-109"],
+    "price": 2500,
+    "summary": "A short trek to the highest peak in Shimla district with 360° views.",
+    "description": "Perfect for a weekend, this trek offers views of snow-capped peaks and apple orchards. The Hatu Mata temple at the top is an added attraction.",
+    "imageCover": "hatu-cover.jpg",
+    "locations": [
+      {
+        "_id": "loc-005a",
+        "description": "Narkanda (Base)",
+        "type": "Point",
+        "coordinates": [77.4523, 31.2614],
+        "day": 1
+      },
+      {
+        "_id": "loc-005b",
+        "description": "Hatu Peak Summit",
+        "type": "Point",
+        "coordinates": [77.4705, 31.2821],
+        "day": 1
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Gulmarg, Kashmir",
+      "type": "Point",
+      "coordinates": [74.3805, 34.0496],
+      "address": "Gulmarg, Baramulla, Jammu & Kashmir, India"
+    },
+    "ratingsAverage": 4.9,
+    "ratingsQuantity": 170,
+    "images": ["alpathar-1.jpg", "alpathar-2.jpg"],
+    "startDates": [
+      "2025-06-01T09:00:00.000Z",
+      "2025-09-10T09:00:00.000Z"
+    ],
+    "_id": "trek-006",
+    "name": "Alpathar Lake Trek",
+    "duration": 1,
+    "maxGroupSize": 20,
+    "difficulty": "easy",
+    "guides": ["guide-110"],
+    "price": 3000,
+    "summary": "A day trek to the stunning frozen Alpathar Lake near Gulmarg.",
+    "description": "This short trek takes you through meadows and pine forests to a picturesque alpine lake located at the foot of Apharwat Peak.",
+    "imageCover": "alpathar-cover.jpg",
+    "locations": [
+      {
+        "_id": "loc-006a",
+        "description": "Gulmarg (Start)",
+        "type": "Point",
+        "coordinates": [74.3805, 34.0496],
+        "day": 1
+      },
+      {
+        "_id": "loc-006b",
+        "description": "Alpathar Lake",
+        "type": "Point",
+        "coordinates": [74.4047, 34.0498],
+        "day": 1
+      }
+    ]
   }
 ]
